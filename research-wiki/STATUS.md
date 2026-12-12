@@ -1,5 +1,7 @@
 # 当前研究状态
 
+- **Qwen3.5实际GPU见证2812执行失败，模型未加载**。独立code/CPU通过后，实际Slurm在CUDA初始化失败1s/1:0；显卡空闲查询正常不能代替CUDA可用性。失败报告docs/reviews/20261213_reader_q35_gpu_witness.md和slurm_2812.out已回传，本次无17窗验证/指标。已有最小CUDA诊断2813在Slurm内提交，输出新reader目录；不改系统/权重/方法、不算科学revision。目标active，paper不改。
+
 - **2026-12-13 waveform R4完整528行失败，家族关闭revision3/3**。主NRN_k2 positive_native HMM89.793/71.001/77.196、HCS74.488/70.943/69.323；全部无whole过门，去audio W+.105/+.660且CI跨0。NRR_k2 W77.874/69.929的近门槛结果不追加修订。权威runs/20261213_waveform_only/scored_r4/<DS>/results及完整summary/README。下一单Reader Qwen3.5-9B受控替换已注册并下载官方权重；同原图/ASR/问题、无模型混合，非新novelty，先独立实际GPU见证再full。估计18GB/两语料1–3GPUh尚未测，全部原验收门及同模型baseline要求不变。目标active、development-selected、paper不改。
 
 - **2026-12-13 waveform R3完整108行失败，最后R4因子诊断启动（revision3/3）**。R3主HMM89.231/67.691/75.709、HCS74.753/70.112/70.171，无共同过门；去audioW增益CI均跨0，raw/noaudio准确复现历史两通道。实际GT事后反例显示raw↔rank同语料也有双向变化，登记每通道R/N全因子+去A全部264行/语料，NRN_k2/positive_native主配置。独立delta PASS确保RRR/RRX复现R3、NNN/NNX复现R1；日志runs/20261213_waveform_only/scored_r4/<DS>/run.log。无新GPU，不加第五轮同家族救援；目标active、development-selected、paper不改。

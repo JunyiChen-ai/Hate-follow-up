@@ -2,7 +2,7 @@
 import argparse,json,math,os,socket,sys,time
 from pathlib import Path
 import torch
-from engine import ROOT,MODEL,SCOPE_QUESTION,Q35Judge,build,local_margin,full_reference,tensors
+from engine import ROOT,MODEL,SCOPE_QUESTION,Q35Judge,build,local_margin,full_reference,tensors,serialize_set
 from src.mllm_judge import yesno_question
 from src.video_inputs import frame_paths,load_manifest,load_asr,fixed_windows,window_text
 from src.window_evidence import aligned_words,aligned_slice,local_frames,in_window,window_prediction
@@ -32,7 +32,7 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument('--dataset',required=True,choices=['HateMM','HateClipSeg']);ap.add_argument('--out',type=Path,required=True);ap.add_argument('--limit',type=int,default=0);ap.add_argument('--verify',action='store_true');args=ap.parse_args();args.out.mkdir(parents=True,exist_ok=False);print(socket.gethostname(),flush=True);(args.out/'run.pid').write_text(str(os.getpid()));torch.manual_seed(0)
     import transformers
     cfg=dict(host=socket.gethostname(),dataset=args.dataset,model=MODEL,weight_path='data/assets/Qwen3.5-9B',dtype='bfloat16',torch=torch.__version__,transformers=transformers.__version__,seed=0,thinking=False,frame_fps=.5,global_frames=20,window_seconds=8,scope_question=SCOPE_QUESTION,verify=args.verify,bf16_full_cached_margin_tolerance=.1,GT_read=False,code='experiments/20261213_reader_q35/{read,engine}.py 2026-12-13',command=sys.argv)
-    (args.out/'config.json').write_text(json.dumps(cfg,indent=2));rows=load_manifest(ROOT/'data/omsl_v6_inputs/manifests/all_test.jsonl',[args.dataset]);rows=rows[:args.limit] if args.limit else rows;asr=load_asr(args.dataset);words=aligned_words(args.dataset);start=time.perf_counter();j=Q35Judge(ROOT/'data/assets/Qwen3.5-9B');load_seconds=time.perf_counter()-start;(args.out/'loading_info.json').write_text(json.dumps(j.loading_info,indent=2));assert set(j.yes_ids).isdisjoint(j.no_ids)
+    (args.out/'config.json').write_text(json.dumps(cfg,indent=2));rows=load_manifest(ROOT/'data/omsl_v6_inputs/manifests/all_test.jsonl',[args.dataset]);rows=rows[:args.limit] if args.limit else rows;asr=load_asr(args.dataset);words=aligned_words(args.dataset);start=time.perf_counter();j=Q35Judge(ROOT/'data/assets/Qwen3.5-9B');load_seconds=time.perf_counter()-start;(args.out/'loading_info.json').write_text(json.dumps(j.loading_info,indent=2,default=serialize_set));assert set(j.yes_ids).isdisjoint(j.no_ids)
     with (args.out/'predictions.jsonl').open('x') as f:
         for i,row in enumerate(rows):
             r=read_video(j,row,asr.get(row['video_id'],[]),words.get(row['video_id']),args.verify);f.write(json.dumps(r)+'\n');f.flush();print(i+1,len(rows),row['video_id'],r['extra']['cost'],flush=True)

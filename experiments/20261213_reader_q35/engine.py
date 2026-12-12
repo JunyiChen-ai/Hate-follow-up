@@ -93,3 +93,9 @@ def full_reference(j,ctx,frames,question):
     try:
         out=j.model.model(**j.model_inputs(enc),use_cache=False);z=j.margins_fp32(out.last_hidden_state[0,-1:])[0];del out;return z,enc['input_ids'].shape[1]
     finally:j.model.model.rope_deltas=ctx['rope'].clone()
+
+
+def serialize_set(value):
+    """HF LoadStateDictInfo returns sets; preserve their exact string members."""
+    if isinstance(value,set):return sorted(value)
+    raise TypeError(f'Unsupported loading-info type: {type(value).__name__}')
