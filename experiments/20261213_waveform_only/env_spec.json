@@ -1,0 +1,19 @@
+{
+  "environment": ".cache/envs/HateVLM",
+  "reuse_existing": true,
+  "torch": "2.11.0+cu128",
+  "transformers": "5.15.1",
+  "accelerate": "1.14.0",
+  "model": "Qwen/Qwen2-Audio-7B-Instruct",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "device": "Slurm allocated cuda:0",
+  "seed": 0,
+  "weights": "project .cache/hf via HF_HOME",
+  "host": "sc474397",
+  "gpu": "RTX 5090 32GB",
+  "cpus": 4,
+  "memory": "32G",
+  "date": "2026-12-13",
+  "validation": "not yet run; must execute actual seeded CUDA kernel and model smoke inside Slurm"
+}

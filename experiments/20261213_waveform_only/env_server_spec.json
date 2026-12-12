@@ -1,0 +1,18 @@
+{
+  "environment": ".cache/envs/waveform",
+  "base_environment": "/home/junyi/miniconda3/envs/HateVideo",
+  "creation": "python -m venv --system-site-packages",
+  "torch_inherited": "2.7.1+cu128",
+  "numpy_inherited": "1.26.4",
+  "scipy_inherited": "1.17.1",
+  "pip_install": ["transformers==5.15.1", "accelerate==1.14.0", "librosa==0.11.0", "soundfile==0.13.1"],
+  "model": "Qwen/Qwen2-Audio-7B-Instruct",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "host": "sc448960",
+  "gpu": "RTX 5090 32GB",
+  "cpus": 4,
+  "memory": "32G",
+  "date": "2026-12-13",
+  "validation": "pending Slurm CUDA/model smoke and independent documented invocation; no hashes per repository policy"
+}
