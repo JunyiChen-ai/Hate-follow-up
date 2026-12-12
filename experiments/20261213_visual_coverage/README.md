@@ -24,3 +24,10 @@ GPU smoke uses `--verify-isolation`: after all3V andS reads, repeat original nat
 Independent Rule6 review PASS: docs/reviews/20261213_visual_coverage_code.md. Synthetic215×3-window scoring produced exactly60 canonical-evaluator calls and independent OR/smoothing/4fps agreement2.22e-16; no real GT used for checks. Exact GPU native replay still required. Source baseline actual torch2.11.0+cu128 vs initially planned server2.7.1+cu128 is a runtime difference to resolve or explicitly quantify, never silently attribute to density.
 
 Runtime resolved before any GPU: existing lab-server HateVLM imports torch2.11.0+cu128 and transformers5.15.1, matching original Reader. Use /home/junyi/miniconda3/envs/HateVLM/bin/python, no environment changes. Earlier waveform environment proposal superseded. GPU witness still needed.
+
+Execution on lab-server (repository /home/junyi/Hate-follow-up), after synced code, available inputs, independent review and free GPU/disk:
+```
+mkdir -p runs/20261213_visual_coverage
+sbatch experiments/20261213_visual_coverage/launch/server.sbatch HateMM runs/20261213_visual_coverage/smoke/HateMM 2 verify
+```
+Fresh independent witness executes this smoke (2 manifest-first HateMM videos, all windows, all3views and native/S replay). Copy entire run and Slurm log back to ROOT immediately. Need DONE, no exception, all arms same G/S/window geometry, finite reads, native replay exact, and original-cache comparison before main. Full corpus sequential calls replace output by runs/20261213_visual_coverage/<DS>/results and set limit0, omit verify. No job chaining. Scoring: HateVideo python experiments/20261213_visual_coverage/score.py <DS> runs/20261213_visual_coverage/<DS>/results runs/20261213_visual_coverage/scored/<DS>/results.
