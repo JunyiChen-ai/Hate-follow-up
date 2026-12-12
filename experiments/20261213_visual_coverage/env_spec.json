@@ -1,0 +1,16 @@
+{
+  "environment": "/home/junyi/miniconda3/envs/HateVLM",
+  "host": "sc448960",
+  "base_environment": "existing HateVLM, unmodified",
+  "torch": "2.11.0+cu128",
+  "transformers": "5.15.1",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "gpu": "RTX 5090 32GB",
+  "cpus": 4,
+  "memory": "32G",
+  "date": "2026-12-13",
+  "weights_preflight": "4 readable safetensors files, 750 tensors equal index count; existing repo-local HF cache",
+  "validation": "CPU import confirmed actual torch2.11.0+cu128 transformers5.15.1 matching original Reader; fresh Qwen3-VL GPU witness pending"
+}
