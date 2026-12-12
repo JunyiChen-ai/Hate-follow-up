@@ -211,3 +211,31 @@ def fb_grid(E, chains, logw):
     weights = np.exp(weighted-evidence[:,None])
     posterior = np.einsum("qg,qgns->qns",weights,gs)
     return evidence, posterior, weights
+
+
+def fixed_binary_logodds(llr, k=1, mean_windows=10.0):
+    """Fixed symmetric two-phase chain; returns event posterior log-odds.
+
+    Log-domain counterpart to fb for strong likelihood ratios. k sequential
+    substates per phase; equal stationary initial mass, mean dwell mean_windows.
+    Input and output contain no labels or dataset-specific constants.
+    """
+    from scipy.special import logsumexp
+    llr = np.asarray(llr, dtype=float)
+    assert llr.ndim == 1 and len(llr) and np.all(np.isfinite(llr))
+    assert isinstance(k, int) and 1 <= k <= mean_windows
+    T = np.zeros((2*k, 2*k))
+    for j in range(2*k):
+        T[j, j] = 1-k/mean_windows
+        T[j, (j+1) % (2*k)] = k/mean_windows
+    with np.errstate(divide='ignore'):
+        lt = np.log(T)
+    E = np.repeat(np.column_stack([np.zeros(len(llr)), llr]), k, axis=1)
+    a = np.empty_like(E); a[0] = E[0]-np.log(2*k)
+    for i in range(1, len(llr)):
+        a[i] = E[i]+logsumexp(a[i-1, :, None]+lt, axis=0)
+    b = np.zeros_like(E)
+    for i in range(len(llr)-2, -1, -1):
+        b[i] = logsumexp(lt+E[i+1, None, :]+b[i+1, None, :], axis=1)
+    q = a+b
+    return logsumexp(q[:, k:], axis=1)-logsumexp(q[:, :k], axis=1)
