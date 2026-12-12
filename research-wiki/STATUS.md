@@ -1,5 +1,7 @@
 # 当前研究状态
 
+- **Qwen3.5缓存实际等价门失败，改为完整前向并审查**。序列化修复独立PASS后2815 strictloading四字段均空，但HMM首视频第二V窗cached/full差.137575>.1，未放宽阈值/未产性能。新full_read.py彻底禁用cache且global也fullforward，每query重置rope/use_cache=False，保留同语义输入；完整重复读数/实际token与图像proof/calls全记。小随机actualclass CPU真实输入跨query重放PASS，独立delta进行；下一freshGPU测完整前向正确性及更高代价再full。原失败报告/费用保留、原goal与paper不变。
+
 - **Qwen3.5实际GPU见证2812执行失败，模型未加载**。独立code/CPU通过后，实际Slurm在CUDA初始化失败1s/1:0；显卡空闲查询正常不能代替CUDA可用性。失败报告docs/reviews/20261213_reader_q35_gpu_witness.md和slurm_2812.out已回传，本次无17窗验证/指标。已有最小CUDA诊断2813在Slurm内提交，输出新reader目录；不改系统/权重/方法、不算科学revision。目标active，paper不改。
 
 - **2026-12-13 waveform R4完整528行失败，家族关闭revision3/3**。主NRN_k2 positive_native HMM89.793/71.001/77.196、HCS74.488/70.943/69.323；全部无whole过门，去audio W+.105/+.660且CI跨0。NRR_k2 W77.874/69.929的近门槛结果不追加修订。权威runs/20261213_waveform_only/scored_r4/<DS>/results及完整summary/README。下一单Reader Qwen3.5-9B受控替换已注册并下载官方权重；同原图/ASR/问题、无模型混合，非新novelty，先独立实际GPU见证再full。估计18GB/两语料1–3GPUh尚未测，全部原验收门及同模型baseline要求不变。目标active、development-selected、paper不改。

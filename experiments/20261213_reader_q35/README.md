@@ -40,3 +40,15 @@ Retry1 job2814 FAILED7s/1:0 after successfulCUDA and pretrainedmodel constructor
 ssh lab-server 'cd /home/junyi/Hate-follow-up && sbatch experiments/20261213_reader_q35/launch/server.sbatch HateMM runs/20261213_reader_q35/smoke_retry2/HateMM 2'
 ```
 No science revision, no full until actual reference/isolation checks pass; failedallocation costs retained.
+
+## Current execution path: full forwards after failed cache equivalence
+Retry2 job2815 FAILED9s/1:0: strictloading reports allfour fields empty, but hate_video_1 window1visual cached/full absolute difference.137575 exceeded original.1 gate. Frozen report docs/reviews/20261213_reader_q35_gpu_witness_retry2.md and returnedlogs/empty predictions retained. This is NOT proof of mere rounding or a reason to loosen tolerance. No main metrics have been generated. The unverified prefix/recurrent cache optimization is removed from current inference: `full_read.py`, `launch/server_full.sbatch`. Earlierread.py/engine cache helpers remain only as historicalfailed diagnostic code, never called by current path.
+
+Every global/local score now uses the complete official non-thinking conversation with all20globalframes, fullASR, policy, own full-forward scopeanswer, and actual localimages/alignedspeech. Reset rope state eachquery and set use_cache=False; assert returnedcache isNone. Global is also computed by fullforward, so no cached global sign remains. The semantic instruction/input protocol is unchanged; checkpoint-specific official historical assistant formatting is rendered normally. Perforward exact image placeholder/grid/count/pixelcap assertions; smoke saves complete renderedtext/tokenIDs/framepaths/grids, and repeats each fullforward with exactly equal margin/inputproof. Thus the previouscache equivalencegate is retired with the cache, not relaxed. Independent delta review and freshactualGPUwitness required for this current path.
+
+Cost increases: re-encode20globalimages and entire prefix perglobal/local query, no hidden feature/KV reuse. For N windows withS available, basecalls1+N+S; global image occurrences20×(1+N+S), plus native localframes. Record total inputtokens/images, allquery times and additionalsmoke verificationcalls/tokens/images separately. Original1–3GPUh forecast is unvalidated and may increase; derive a new forecast from actualfull-forward smoke before main. No expensive fullcorpus launched before measuring this cost. Strongsame-model baseline and originalscientific gates unchanged, no noveltyclaim for replacement or caching.
+
+Fresh independent full-forward smoke invocation after deltaPASS/code sync:
+```
+ssh lab-server 'cd /home/junyi/Hate-follow-up && sbatch experiments/20261213_reader_q35/launch/server_full.sbatch HateMM runs/20261213_reader_q35/full_forward_smoke/HateMM 2'
+```
