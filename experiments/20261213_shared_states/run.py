@@ -19,7 +19,7 @@ def upsample(r,values):
 
 def ess(x):
     x=np.array(x,float);x-=x.mean();v=x@x
-    if v==0:return float(len(x))
+    if v==0:return None
     ac=np.correlate(x,x,'full')[len(x)-1:]/v;s=0.
     for j in range(1,len(x)-1,2):
         a=ac[j]+ac[j+1]
@@ -32,7 +32,7 @@ def diagnose(info,detail,seqs):
     kept=np.array(info['trace'])[info['burn']::info['thin']];n=len(detail['event_draw']);half=n//2
     probs=np.exp(detail['event_draw']);valid=np.arange(probs.shape[1])[:,None]<np.array([len(s) for s in seqs])[None]
     halfdiff=np.abs(probs[:half].mean(0)-probs[half:].mean(0))[valid]
-    return dict(occupied_ESS=ess(kept[:,2]),conditional_loglik_ESS=ess(kept[:,1]),occupied_quantiles=np.quantile(kept[:,2],[0,.5,1]).tolist(),fraction_all20_occupied=float(np.mean(kept[:,2]==info['k'])),probability_half_difference_quantiles=np.quantile(halfdiff,[0,.5,.9,1]).tolist(),probability_half_difference_mean=float(halfdiff.mean()),draws=n)
+    return dict(occupied_ESS=ess(kept[:,2]),conditional_loglik_ESS=ess(kept[:,1]),occupied_quantiles=np.quantile(kept[:,2],[0,.5,1]).tolist(),fraction_at_capacity=float(np.mean(kept[:,2]==info['k'])),probability_half_difference_quantiles=np.quantile(halfdiff,[0,.5,.9,1]).tolist(),probability_half_difference_mean=float(halfdiff.mean()),draws=n)
 
 
 def write_scores(rows,all_scores,out,arm):
@@ -45,13 +45,14 @@ def write_scores(rows,all_scores,out,arm):
 
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('dataset',choices=['HateMM','HateClipSeg']);ap.add_argument('out',type=Path);ap.add_argument('--arm',choices=['full','iid_shared','order_permuted','no_sharing'],default='full');args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('dataset',choices=['HateMM','HateClipSeg']);ap.add_argument('out',type=Path);ap.add_argument('--k',type=int,default=20);ap.add_argument('--arm',choices=['full','iid_shared','order_permuted','no_sharing'],default='full');args=ap.parse_args()
+    assert args.k in [20,40], 'Only registered capacities'
     out=args.out;out.mkdir(parents=True,exist_ok=True);assert set(p.name for p in out.iterdir()) <= {'run.log','launcher.pid'}, 'Refuse existing output';print(socket.gethostname(),flush=True);(out/'run.pid').write_text(str(os.getpid()));started=time.perf_counter()
     source_cfg=json.loads((SOURCE/'config.json').read_text());assert source_cfg['model']=='Qwen/Qwen3-VL-8B-Instruct'
     rows=sorted([r for r in map(json.loads,(SOURCE/'predictions.jsonl').open()) if r['dataset']==args.dataset and not r.get('error')],key=lambda r:r['video_id']);assert len(rows)==len({r['video_id'] for r in rows})==(215 if args.dataset=='HateMM' else 118)
     seqs=[np.array([[w.get('z_visual'),w.get('z_speech')] for w in r['extra']['windows']],float) for r in rows];assert all(np.isfinite(s[:,0]).all() for s in seqs)
     scale2=np.maximum(np.nanvar(np.concatenate(seqs),axis=0),1e-12)
-    cfg=dict(host=socket.gethostname(),source=str(SOURCE),model=source_cfg['model'],dataset=args.dataset,arm=args.arm,code='experiments/20261213_shared_states/{model,controls,run}.py 2026-12-13',seed=20261213,k=20,sweeps=1500,burn=500,thin=5,alpha=1,gamma=1,kappa0=1,a0=2,scale2=scale2.tolist(),dirichlet_floor=1e-300,scale_floor=1e-12,development_selected=True,GT_in_scoring=False,reader_frozen=True)
+    cfg=dict(host=socket.gethostname(),source=str(SOURCE),model=source_cfg['model'],dataset=args.dataset,arm=args.arm,code='experiments/20261213_shared_states/{model,controls,run}.py 2026-12-13',seed=20261213,k=args.k,sweeps=1500,burn=500,thin=5,alpha=1,gamma=1,kappa0=1,a0=2,scale2=scale2.tolist(),dirichlet_floor=1e-300,scale_floor=1e-12,development_selected=True,GT_in_scoring=False,reader_frozen=True)
     (out/'config.json').write_text(json.dumps(cfg,indent=2));(out/'code_snapshot').mkdir()
     for name in ['model.py','controls.py','run.py','README.md']:shutil.copy2(Path(__file__).parent/name,out/'code_snapshot'/name)
     perms=None
@@ -61,16 +62,16 @@ def main():
     if args.arm=='no_sharing':
         result=[];infos=[];diagnostics=[]
         for i,seq in enumerate(seqs):
-            draws,info=fit([seq],scale2=scale2);s,detail=semantic_scores([seq],draws);result+=s;infos.append(info);np.savez_compressed(out/f'draws_{i:03d}.npz',**draws)
+            draws,info=fit([seq],k=args.k,scale2=scale2);s,detail=semantic_scores([seq],draws);result+=s;infos.append(info);np.savez_compressed(out/f'draws_{i:03d}.npz',**draws)
             diag=diagnose(info,detail,[seq]);diag['video_id']=rows[i]['video_id'];diagnostics.append(diag)
             (out/'fit.json').write_text(json.dumps(infos));(out/'diagnostics.json').write_text(json.dumps(diagnostics,indent=2))
-            assert diag['fraction_all20_occupied']<=.05, 'Inadequate per-video capacity; no evaluation'
+            assert diag['fraction_at_capacity']<=.05, 'Inadequate per-video capacity; no evaluation'
             print(i,rows[i]['video_id'],info['seconds'],flush=True)
         (out/'fit.json').write_text(json.dumps(infos));all_scores={args.arm:result}
     else:
-        draws,info=fit(seqs,iid=args.arm=='iid_shared',scale2=scale2,progress=progress);np.savez_compressed(out/'draws.npz',**draws);(out/'fit.json').write_text(json.dumps(info));score,detail=semantic_scores(seqs,draws)
+        draws,info=fit(seqs,k=args.k,iid=args.arm=='iid_shared',scale2=scale2,progress=progress);np.savez_compressed(out/'draws.npz',**draws);(out/'fit.json').write_text(json.dumps(info));score,detail=semantic_scores(seqs,draws)
         diag=diagnose(info,detail,seqs)
-        (out/'diagnostics.json').write_text(json.dumps(diag,indent=2));assert diag['fraction_all20_occupied']<=.05,'Inadequate weak-limit capacity; no performance evaluation'
+        (out/'diagnostics.json').write_text(json.dumps(diag,indent=2));assert diag['fraction_at_capacity']<=.05,'Inadequate weak-limit capacity; no performance evaluation'
         all_scores={args.arm:score}
         if args.arm=='full':
             raw,_=semantic_scores(seqs,draws,'raw');all_scores['raw']=raw

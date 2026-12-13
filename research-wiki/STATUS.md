@@ -1,5 +1,9 @@
 # 当前研究状态
 
+- **shared_states 首轮触发数值容量门，未评测**。两语料1500sweeps/200draws全部占满K20，按注册门拒绝输出；HCS两半事件概率mean差.02892、p90 .09664，也尚不稳定。保留r1完整fit/draws/log/源码，未读GT/未产metrics，不能评价idea。准备同模型K40弱极限容量重试（非科学修订、非选test最优），全部refit传入同容量，独立窄delta核查中；常数trace的ESS改null。目标active、冻结原8B输入、GPU0、paper未改。
+
+- **shared_states 完整两主语料 CPU 拟合已启动**。独立 Rule4/Rule6 PASS；joint regime 与 successor 全模型实现，枚举最大3.33e-16，no_sharing漏容量门已修复并独立拒绝路径核验。runs/20261213_shared_states/r1/<DS>/full/ 保存日志/PID/源码快照；先检查1500-sweep链、200draws、容量和有限性再调用canonical evaluator，当前尚无性能。原8B输入冻结、无新GPU、原全部门不变，development-selected、目标active。
+
 - **冻结输入后的 shared_states 核心提案进入独立 Rule4 审查**。跨视频复用潜在 V/S 证据状态、学习共同后继结构，统一输出事件后验；无手工 Video Key、无固定时长、新输入/GPU0。与每段独立均值的 segment_posterior 区分，是否构成实质新机制仍待独立裁定。提案 experiments/20261213_shared_states/README.md；只完成无GT输入/几何核查 runs/20261213_shared_states/preflight/inputs.json，未实现方法/出指标。4个已执行归档数不变，development-selected、目标active、paper未改。
 
 - **统一segment_posterior提案被独立rule4 STOP，未实现**。实际检索未证实任务内先例；STOP依据其完整对象仍是原margin的Bayesian信号去噪及尾概率读出，属于纯平滑/后处理，并非预判退化/性能。提案已归档archive/experiments/20261213_segment_posterior，审查docs/reviews/20261213_segment_posterior_proposal.md；不计已执行候选5、不追加该已知控制、不改名。原8B输入继续冻结，下一机制需超出逐视频去噪/键校准，核心联合推断研究继续；当前无新GPU作业，2827只回收未评分，目标active、paper未改。
