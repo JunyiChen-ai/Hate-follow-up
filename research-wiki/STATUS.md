@@ -1,5 +1,7 @@
 # 当前研究状态
 
+- **Q35 R2完整42行、R3历史因子168行均失败；最后修订R4已注册**。R2 HCS75.381/70.864/66.762，完整118核验PASS；R3主Vnone/Sown HMM89.679/70.861/77.983、HCS74.249/68.922/66.217，84共同配置无whole pass，端点42文件/语料exact。R4只把全局及局部历史问题统一换回原广义VIDEO_QUESTION，主仍noG，不是numeric G控制或novelty；同模型同输入、最后revision3/3，待独立代码/GPU见证，预计约2.4GPUh。权威reader_q35/{scored_r2,scored_r3}及README；目标active、development-selected、paper未改。
+
 - **全局问题语义独立控制26行完成，仍未过融合门**。固定80HSMM+broad全局HMM90.701/71.127/76.655，HCS73.656/69.615/67.884；HCS较scope改善，但较同后验noG ROC/AP仍低1.408/1.566pp。HMM AP较锁定Full仅+.428pp，无共同whole增益。历史同8B缓存333前缀长度/ID/时长一致，独立审查PASS，六路/语料原控制exact；不是历史字节证明、不晋级、不追加G重采。权威runs/20261213_global_semantics/r1/<DS>/results。目标active，Q35 R2 HCS2821继续，development-selected、paper未改。
 
 - **原8B已知contrast平滑对照78行完成，无共同过门配置**。主noG HMM89.030/69.412/75.141，HCS75.407/71.462/69.587；固定HMM/signed六格逐位复现。contrast相对固定HMM W -1.941/+1.802pp，相对等平均强度 -0.553/+0.670pp，不能证明边界适配独立必要。配对W及全部10组三指标区间已完成，Full-Key AP HMM区间跨0；独立结果审计PASS。权威runs/20261213_contrast_chain/r1/<DS>/results/original。独立proposal因纯平滑STOP，仅保留已知强对照，独立代码PASS；不计第5方法候选、不晋级。Q35 R2 HCS2821继续，目标active、development-selected、paper不改。

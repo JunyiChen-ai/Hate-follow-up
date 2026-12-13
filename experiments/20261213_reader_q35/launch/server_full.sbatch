@@ -17,4 +17,4 @@ nvidia-smi
 /home/junyi/miniconda3/envs/HateVLM/bin/python -c 'import torch; print(torch.__version__,torch.cuda.is_available(),torch.cuda.get_device_name(0)); print(torch.cuda.mem_get_info())'
 flags=()
 if [ "${3:-0}" != "0" ]; then flags=(--limit "$3" --verify); fi
-/home/junyi/miniconda3/envs/HateVLM/bin/python -u experiments/20261213_reader_q35/full_read.py --dataset "$1" --out "$out" --scope-history "${4:-own}" "${flags[@]}"
+/home/junyi/miniconda3/envs/HateVLM/bin/python -u experiments/20261213_reader_q35/full_read.py --dataset "$1" --out "$out" --scope-history "${4:-own}" --global-question "${5:-scope}" "${flags[@]}"
