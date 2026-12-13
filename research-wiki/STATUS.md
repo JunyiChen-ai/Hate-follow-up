@@ -1,5 +1,13 @@
 # 当前研究状态
 
+- **冻结输入后的 shared_states 核心提案进入独立 Rule4 审查**。跨视频复用潜在 V/S 证据状态、学习共同后继结构，统一输出事件后验；无手工 Video Key、无固定时长、新输入/GPU0。与每段独立均值的 segment_posterior 区分，是否构成实质新机制仍待独立裁定。提案 experiments/20261213_shared_states/README.md；只完成无GT输入/几何核查 runs/20261213_shared_states/preflight/inputs.json，未实现方法/出指标。4个已执行归档数不变，development-selected、目标active、paper未改。
+
+- **统一segment_posterior提案被独立rule4 STOP，未实现**。实际检索未证实任务内先例；STOP依据其完整对象仍是原margin的Bayesian信号去噪及尾概率读出，属于纯平滑/后处理，并非预判退化/性能。提案已归档archive/experiments/20261213_segment_posterior，审查docs/reviews/20261213_segment_posterior_proposal.md；不计已执行候选5、不追加该已知控制、不改名。原8B输入继续冻结，下一机制需超出逐视频去噪/键校准，核心联合推断研究继续；当前无新GPU作业，2827只回收未评分，目标active、paper未改。
+
+- **用户明确转向：冻结原8B输入，开展统一核心推断**。Reader/缓存/提示/采样/ASR全部冻结，基准仍final Full；停止新增模型/音频/ASR/帧率/prompt/上下文探索。2827已自然完成03:48/0:0、215记录全回传，HCS取消未提交，不评分、不作双语料或方法结论。下一候选segment_posterior已注册：潜在连续证据片段的共同边界与幅度后验，直接符号后验提供跨视频分数，无VideoKey/固定秒均值；并非偏移消除、视频BF键或边权平滑。已读历史负结果，原输入无GT尺度/复杂度preflight完成，独立rule4实际检索审查进行，尚未实现/出性能。入口experiments/20261213_segment_posterior/README.md；原性能/机制/审查门不变、development-selected、目标active、paper未改。
+
+- **普通local-ASR onebest实际GPU重验PASS，完整HMM2827运行**。2826 17s/0:0，17V/9nativeS/G/stance/prefix/cache exact，7新S重复/实际输入token/原始individualbeam文本独立核验一致，46前向。模型前失败2825完整保留；缺native依赖已补，全333/35553图片解析通过。prefix/newS/verify1.037/.331/2.427s、peak17.096GiB，权威local_asr_onebest/smoke_retry1与独立报告。当前只替普通ASR文本、cachedV/G成本仍计，HMM全量后同配置HCS；尚无新性能结论、不新novelty、development-selected、目标active、paper未改。
+
 - **Q35 R4完整失败，80秒敏感性和无秒数对照全部完成**。主HMM90.078/71.882/76.902、HCS74.112/70.241/66.519%，HCS W较Full−2.268pp；21共同配置无过门。Full−Key AP区间两语料均正，但整体定位门未满足。BMA相对固定HMM W仅+.270/+.592且CI跨0，复杂机制必要性未成立。16–160秒八值均无jointpass，HCS W最高67.061；video_length/sharedq W65.673/64.839也失败，不能靠换80值结案。HCS2824完整回传/67.859GPUmin/输入核验PASS；权威reader_q35/{scored_r4,matched_duration_r4,duration_sensitivity_r4,duration_estimated_r4}，完整区间/成本/反例在README，独立完整审查PASS（valid negative）。源家族revision3/3关闭，无第五prompt；Q35baseline GPU不启动。下一普通ASR onebest实际smoke2825因缺native config在模型加载前失败，依赖已补且333/35553实际图像解析通过，fresh retry独立重验授权；目标active、development-selected、paper未改。
 
 - **80秒问题追加无标签共享q对照首批完成**。固定emission/initial，仅从无标签读数拟合一个对称转移概率，独立审查PASS，非新novelty。native均值942.5/459.0秒，noG W76.837/64.300，HCS较80秒更差；R4HMM均值1441.1秒、90.052/71.648/76.974%，AP较Full+.949pp未达1点。三初始化均收敛，原81对照文件exact，拟合CPU<.3s/语料/零新增GPU。权威reader_q35/duration_estimated_{native,r4}；HCS继续原配置，不据GT改估计规则、不替换80主、development-selected、目标active。
