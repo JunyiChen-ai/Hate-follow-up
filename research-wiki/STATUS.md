@@ -1,5 +1,7 @@
 # 当前研究状态
 
+- **shared_states 继续同模型精确采样，未GT评测**。原blocked长链HMM达到已登记目标(mean .00426/p90 .01260/loglikESS64.40)，HCS未过。collapsed1500两语料仍precision拒绝(mean .01333/.02925)，失败执行成本71.22/28.30s均保留；独立exacttarget与自动门PASS。现按既定long profile实际启动numeric_collapsed_long/<DS>/full，PID以各run的launcher.pid为准，正式结果须统一采样流程，不把两个算法分别挑语料拼表。旧输入/GPU0/原性能门不变，目标active。
+
 - **shared_states 长链HCS仍数值未过，采用同目标后验的采样修复**。15000sweeps/2000draws mean/p90半链差.03184/.08943、loglikESS6.62，无GT评测。等价scaled FB及batch MAP已独立PASS（actual333/200draws误差<=7.11e-15，MAPexact）；精确collapsed whole-video MH每10轮交替的代码与详细平衡作者检查通过，独立窄审中。模型/先验/状态语义/原输入不变；新run_inference会自动守住precision门，旧长链保留且不改活动launcher。目标active、GPU0、paper未改。
 
 - **shared_states 同配置长链已实际启动**。K40/15000sweeps/burn5000/thin5，两主语料CPU PID3896646/3896647，runs/20261213_shared_states/numeric_long/<DS>/full/。独立长链窄delta PASS、四机代码同步；manual数值精度门在canonical评测之前，不把SCORING_DONE当收敛。原模型/先验/输入固定、无新GPU、无新方法GT指标，目标active/paper未改。

@@ -53,7 +53,7 @@ def write_scores(rows,all_scores,out,arm):
 
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('dataset',choices=['HateMM','HateClipSeg']);ap.add_argument('out',type=Path);ap.add_argument('--k',type=int,default=20);ap.add_argument('--numerics',choices=['initial','long'],default='initial');ap.add_argument('--arm',choices=['full','iid_shared','order_permuted','no_sharing'],default='full');args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('dataset',choices=['HateMM','HateClipSeg']);ap.add_argument('out',type=Path);ap.add_argument('--k',type=int,default=20);ap.add_argument('--initialization',choices=['kmeans','native_signs'],default='kmeans');ap.add_argument('--numerics',choices=['initial','long'],default='initial');ap.add_argument('--arm',choices=['full','iid_shared','order_permuted','no_sharing'],default='full');args=ap.parse_args()
     assert args.k in [20,40], 'Only registered capacities'
     numerics=dict(sweeps=1500,burn=500,thin=5) if args.numerics=='initial' else dict(sweeps=15000,burn=5000,thin=5)
     out=args.out;out.mkdir(parents=True,exist_ok=True);assert set(p.name for p in out.iterdir()) <= {'run.log','launcher.pid'}, 'Refuse existing output';print(socket.gethostname(),flush=True);(out/'run.pid').write_text(str(os.getpid()));started=time.perf_counter()
@@ -62,7 +62,7 @@ def main():
     rows=sorted([r for r in map(json.loads,(SOURCE/'predictions.jsonl').open()) if r['dataset']==args.dataset and not r.get('error')],key=lambda r:r['video_id']);assert len(rows)==len({r['video_id'] for r in rows})==(215 if args.dataset=='HateMM' else 118)
     seqs=[np.array([[w.get('z_visual'),w.get('z_speech')] for w in r['extra']['windows']],float) for r in rows];assert all(np.isfinite(s[:,0]).all() for s in seqs)
     scale2=np.maximum(np.nanvar(np.concatenate(seqs),axis=0),1e-12)
-    cfg=dict(host=socket.gethostname(),source=str(SOURCE),model=source_cfg['model'],dataset=args.dataset,arm=args.arm,code='experiments/20261213_shared_states/{run_inference,collapsed_fit,collapsed,fast_posterior,fast_controls,model}.py 2026-12-13',sampler='collapsed_path_MH_interleaved_every10; iid_original_Gibbs',precision=dict(mean=.005,p90=.02,loglik_ESS=20),seed=20261213,k=args.k,numerical_profile=args.numerics,**numerics,alpha=1,gamma=1,kappa0=1,a0=2,scale2=scale2.tolist(),dirichlet_floor=1e-300,scale_floor=1e-12,development_selected=True,GT_in_scoring=False,reader_frozen=True)
+    cfg=dict(host=socket.gethostname(),source=str(SOURCE),model=source_cfg['model'],dataset=args.dataset,arm=args.arm,code='experiments/20261213_shared_states/{run_inference,collapsed_fit,collapsed,fast_posterior,fast_controls,model}.py 2026-12-13',sampler='collapsed_path_MH_interleaved_every10; iid_original_Gibbs',precision=dict(mean=.005,p90=.02,loglik_ESS=20),seed=20261213,k=args.k,initialization=args.initialization,numerical_profile=args.numerics,**numerics,alpha=1,gamma=1,kappa0=1,a0=2,scale2=scale2.tolist(),dirichlet_floor=1e-300,scale_floor=1e-12,development_selected=True,GT_in_scoring=False,reader_frozen=True)
     (out/'config.json').write_text(json.dumps(cfg,indent=2));(out/'code_snapshot').mkdir()
     for name in ['model.py','controls.py','run.py','run_inference.py','collapsed_fit.py','collapsed.py','fast_posterior.py','fast_controls.py','README.md']:shutil.copy2(Path(__file__).parent/name,out/'code_snapshot'/name)
     perms=None
@@ -72,14 +72,14 @@ def main():
     if args.arm=='no_sharing':
         result=[];infos=[];diagnostics=[]
         for i,seq in enumerate(seqs):
-            draws,info=fit([seq],k=args.k,scale2=scale2,**numerics);s,detail=semantic_scores([seq],draws);result+=s;infos.append(info);np.savez_compressed(out/f'draws_{i:03d}.npz',**draws)
+            draws,info=fit([seq],k=args.k,scale2=scale2,initialization=args.initialization,**numerics);s,detail=semantic_scores([seq],draws);result+=s;infos.append(info);np.savez_compressed(out/f'draws_{i:03d}.npz',**draws)
             diag=diagnose(info,detail,[seq]);diag['video_id']=rows[i]['video_id'];diagnostics.append(diag)
             (out/'fit.json').write_text(json.dumps(infos));(out/'diagnostics.json').write_text(json.dumps(diagnostics,indent=2))
             require_adequate(diag)
             print(i,rows[i]['video_id'],info['seconds'],flush=True)
         (out/'fit.json').write_text(json.dumps(infos));all_scores={args.arm:result}
     else:
-        draws,info=fit(seqs,k=args.k,iid=args.arm=='iid_shared',scale2=scale2,progress=progress,**numerics);np.savez_compressed(out/'draws.npz',**draws);(out/'fit.json').write_text(json.dumps(info));score,detail=semantic_scores(seqs,draws)
+        draws,info=fit(seqs,k=args.k,iid=args.arm=='iid_shared',scale2=scale2,progress=progress,initialization=args.initialization,**numerics);np.savez_compressed(out/'draws.npz',**draws);(out/'fit.json').write_text(json.dumps(info));score,detail=semantic_scores(seqs,draws)
         diag=diagnose(info,detail,seqs)
         (out/'diagnostics.json').write_text(json.dumps(diag,indent=2));require_adequate(diag)
         all_scores={args.arm:score}
