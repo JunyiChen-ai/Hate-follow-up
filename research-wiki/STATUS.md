@@ -1,5 +1,7 @@
 # 当前研究状态
 
+- **80秒问题追加无标签共享q对照首批完成**。固定emission/initial，仅从无标签读数拟合一个对称转移概率，独立审查PASS，非新novelty。native均值942.5/459.0秒，noG W76.837/64.300，HCS较80秒更差；R4HMM均值1441.1秒、90.052/71.648/76.974%，AP较Full+.949pp未达1点。三初始化均收敛，原81对照文件exact，拟合CPU<.3s/语料/零新增GPU。权威reader_q35/duration_estimated_{native,r4}；HCS继续原配置，不据GT改估计规则、不替换80主、development-selected、目标active。
+
 - **用户80秒concern：历史确为development-selected，敏感性首批完成**。til09-22选择stay.9/8s，twolevel§16.1承认对test选择，不是理论常数。预注册16/32/40/64/80/96/128/160秒和video_length，独立代码PASS；native两语料各27/R4HMM27完成，80端点全exact。native noG W范围69.613–77.573/66.099–69.353%，偏好时长方向不同、全部统一配置无共同门；video_length W78.064/65.343，HCS失败。R4HMM40–160秒多项单边可行，不是仅80，但HCS待完整结果。权威reader_q35/duration_sensitivity_{native,r4}，完整三指标/成本/历史路径见README；不挑test最优、原主80未改、目标active、paper未改。
 
 - **同Reader时长强对照核查进行**。独立代码枚举PASS；native两主语料各21 canonical控制、九参考全部exact。R4 HMM21完成、六固定端点exact；noG BMAk2 W77.172、固定80HMM76.902（仅+.270pp），不足以支持复杂时长必要性，配对区间进行。HCS2824原配置继续，尚无joint结论。权威reader_q35/matched_duration_{native,r4}/<DS>/results；无新GPU、development-selected、目标active、paper未改。

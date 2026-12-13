@@ -6,8 +6,10 @@ from summarize import metric,ROOT
 
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('root',type=Path);a=ap.parse_args();datasets=['HateMM','HateClipSeg'];modes=[f'seconds_{s}' for s in SECONDS]+['video_length'];baseline={ds:metric(ROOT/'runs/20261213_concerns/final'/ds/'results/full/metrics.json',ds) for ds in datasets};records={};values={};paths={}
+ has_fit=[(a.root/ds/'results/learned_q').is_dir() for ds in datasets];assert len(set(has_fit))==1
+ if has_fit[0]:modes.append('learned_q')
  for ds in datasets:
-  base=a.root/ds/'results';assert len(list(base.glob('*/*/metrics.json')))==27;values[ds]={};paths[ds]={}
+  base=a.root/ds/'results';assert len(list(base.glob('*/*/metrics.json')))==3*len(modes);values[ds]={};paths[ds]={}
   for mode in modes:
    for readout in READOUTS:
     key=mode+'/'+readout;p=base/key/'metrics.json';values[ds][key]=metric(p,ds);paths[ds][key]=str(p)

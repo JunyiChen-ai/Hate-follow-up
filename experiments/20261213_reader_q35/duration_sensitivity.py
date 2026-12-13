@@ -12,16 +12,20 @@ READOUTS=['no_global','signed_global','raw_posterior']
 METRICS=['frame_ROC_AUC','frame_PR_AUC','within_video_macro_ROC_AUC']
 
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('dataset',choices=['HateMM','HateClipSeg']);ap.add_argument('source',type=Path);ap.add_argument('out',type=Path);ap.add_argument('--reference',choices=['native','r4'],required=True);a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=False);print(socket.gethostname(),flush=True);(a.out/'run.pid').write_text(str(os.getpid()))
+ ap=argparse.ArgumentParser();ap.add_argument('dataset',choices=['HateMM','HateClipSeg']);ap.add_argument('source',type=Path);ap.add_argument('out',type=Path);ap.add_argument('--reference',choices=['native','r4'],required=True);ap.add_argument('--fit-transition',action='store_true');a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=False);print(socket.gethostname(),flush=True);(a.out/'run.pid').write_text(str(os.getpid()))
  cfg=json.loads((a.source/'config.json').read_text());assert cfg['model']==('Qwen/Qwen3-VL-8B-Instruct' if a.reference=='native' else 'Qwen/Qwen3.5-9B')
  rows=[r for r in map(json.loads,(a.source/'predictions.jsonl').open()) if r['dataset']==a.dataset and not r.get('error')];assert len(rows)==len({r['video_id'] for r in rows})==(215 if a.dataset=='HateMM' else 118)
  modes={f'seconds_{s}':s/8 for s in SECONDS};modes['video_length']=None
  config=dict(host=socket.gethostname(),dataset=a.dataset,source=str(a.source),reference=a.reference,model=cfg['model'],code='experiments/20261213_reader_q35/duration_sensitivity.py + src/temporal.py 2026-12-13',seconds=SECONDS,video_length='mean_windows=N; q=1/N; N=1 has no transition',shape=1,prior=.5,readouts=READOUTS,main_unchanged='seconds_80/no_global',GT_in_scoring=False,development_selected=True,diagnostic_only=True)
+ config['fit_transition']=a.fit_transition
  (a.out/'config.json').write_text(json.dumps(config,indent=2));start=time.perf_counter()
  u={r['video_id']:np.zeros((len(r['extra']['windows']),2)) for r in rows}
  for j,m in enumerate(['z_visual','z_speech']):
   entries=[(r['video_id'],i,w[m]) for r in rows for i,w in enumerate(r['extra']['windows']) if w.get(m) is not None];z=2*norm.ppf((rankdata([t[2] for t in entries])-.5)/len(entries))
   for (v,i,_),x in zip(entries,z,strict=True):u[v][i,j]=x
+ if a.fit_transition:
+  from transition_fit import fit
+  tick=time.perf_counter();fitted=fit([x[:,j] for x in u.values() for j in range(2)]);fitted['fit_seconds']=time.perf_counter()-tick;(a.out/'transition_fit.json').write_text(json.dumps(fitted,indent=2));modes['learned_q']=fitted['mean_windows'];print('unlabeled transition fit',fitted['q'],flush=True)
  means={r['video_id']:np.mean([max(w[m] for m in ['z_visual','z_speech'] if w.get(m) is not None) for w in r['extra']['windows']]) for r in rows};globals_={r['video_id']:r['extra']['z_video'] for r in rows};sw=np.std(list(means.values()));sg=np.std(list(globals_.values()));assert sw>0 and sg>0
  costs={}
  for mode,mean in modes.items():
