@@ -28,6 +28,8 @@ def main():
     meta=out/'runtime';meta.mkdir(parents=True,exist_ok=True);i=0
     while (meta/f'{a.baseline}_{i:04d}.json').exists():i+=1
     p=meta/f'{a.baseline}_{i:04d}.json';cfg=dict(host=socket.gethostname(),model=MODEL,weight_path='data/assets/Qwen3.5-9B',thinking=False,generation='serial greedy; within-request cache only',readout='complete forward; reset rope; fp32 constrained head',baseline_module=name,command=sys.argv,torch=torch.__version__,transformers=transformers.__version__,seed=0,legacy_method_aliases_retained=True,code='experiments/20261113_lf_baselines/{run_q35,q35_runtime}.py 2026-12-13',GT_used_for_inference=False)
+    cfg['cohort_directory']=Q.L.ALT_COHORT_DIR or Q.L.COHORT_DIR
+    cfg['alternative_cohort_evaluation_disabled']=bool(Q.L.ALT_COHORT_DIR)
     p.write_text(json.dumps(cfg,indent=2));torch.manual_seed(0);sys.argv=[str(Path(module.__file__)),*rest];start=time.perf_counter()
     cfg['completed']=False
     try:
