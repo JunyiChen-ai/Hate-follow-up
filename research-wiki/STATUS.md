@@ -1,5 +1,9 @@
 # 当前研究状态
 
+- **shared_states 长链HCS仍数值未过，采用同目标后验的采样修复**。15000sweeps/2000draws mean/p90半链差.03184/.08943、loglikESS6.62，无GT评测。等价scaled FB及batch MAP已独立PASS（actual333/200draws误差<=7.11e-15，MAPexact）；精确collapsed whole-video MH每10轮交替的代码与详细平衡作者检查通过，独立窄审中。模型/先验/状态语义/原输入不变；新run_inference会自动守住precision门，旧长链保留且不改活动launcher。目标active、GPU0、paper未改。
+
+- **shared_states 同配置长链已实际启动**。K40/15000sweeps/burn5000/thin5，两主语料CPU PID3896646/3896647，runs/20261213_shared_states/numeric_long/<DS>/full/。独立长链窄delta PASS、四机代码同步；manual数值精度门在canonical评测之前，不把SCORING_DONE当收敛。原模型/先验/输入固定、无新GPU、无新方法GT指标，目标active/paper未改。
+
 - **shared_states K40解除容量限制，采样仍不稳定，继续数值修复**。HMM占用22–25/HCS25–29；半链mean差.01163/.03318、p90 .03144/.10858，未调用评测器/未读GT。准备同K40/先验/seed延长15000sweeps、burn5000、thin5，独立窄参数核查中，不作科学修订或负结果。HMM原Python完整输出后因作者编辑活动launcher导致Bash尾部unbound变量；已如实记wrapper失败、无第二fit，之后不改活动launcher。所有原输出保留，目标active/无新GPU/paper未改。
 
 - **shared_states 首轮触发数值容量门，未评测**。两语料1500sweeps/200draws全部占满K20，按注册门拒绝输出；HCS两半事件概率mean差.02892、p90 .09664，也尚不稳定。保留r1完整fit/draws/log/源码，未读GT/未产metrics，不能评价idea。准备同模型K40弱极限容量重试（非科学修订、非选test最优），全部refit传入同容量，独立窄delta核查中；常数trace的ESS改null。目标active、冻结原8B输入、GPU0、paper未改。
