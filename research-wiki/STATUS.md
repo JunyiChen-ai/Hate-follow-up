@@ -1,8 +1,8 @@
 # 当前研究状态
 
-- **后备普通local-ASR onebest控制已准备，未GPU/未评分**。历史Lattice O5缺少该简单对照；旧333records可恢复6580个available文本，投影与Reader/scorer三项独立审查PASS。保留原8B V/G及unavailable时nativeS，只普通读取最佳单beam文本，不恢复lattice结构、不新novelty/预算重置；541个原aligned空窗可获得新文本，正确性未证明。源ASR59.95GPUmin仍计部署成本。Q35 R4完整流程优先；权威准备runs/20261213_local_asr_onebest/preflight，README含成本/验收，无论文修改。
-
 - **Q35 R4广义审核历史实际GPU见证2822 PASS，HateMM2823完整运行**。34s/0:0，全回传；28实际输入proof和28exact重复、strictloading/cacheNone通过，唯一问题改动已独立核验，正式625图/81067tokens、重复另等量、峰18.302GiB。先完整HMM再同配置HCS，主fixedHMM/noG、全部21控制；R4为最后revision3/3，未有性能结论。权威r4_smoke/HateMM与独立报告；R2/R3结果审计PASS但共同whole均0。目标active、development-selected、paper未改。
+
+- **后备普通local-ASR onebest控制已准备，未新GPU/未新ASR指标**。历史Lattice O5缺少该简单对照；旧333records可恢复6580个available文本，投影与Reader/scorer三项独立审查PASS；native42行仅作软件核验，固定6格exact复现。保留原8B V/G及unavailable时nativeS，只普通读取最佳单beam文本，不恢复lattice结构、不新novelty/预算重置；541个原aligned空窗可获得新文本，正确性未证明。源ASR59.95GPUmin仍计部署成本。Q35 R4完整流程优先；权威准备runs/20261213_local_asr_onebest/preflight，README含成本/验收，无论文修改。
 
 - **Q35 R2完整42行、R3历史因子168行均失败；最后修订R4已注册**。R2 HCS75.381/70.864/66.762，完整118核验PASS；R3主Vnone/Sown HMM89.679/70.861/77.983、HCS74.249/68.922/66.217，84共同配置无whole pass，端点42文件/语料exact。R4只把全局及局部历史问题统一换回原广义VIDEO_QUESTION，主仍noG，不是numeric G控制或novelty；同模型同输入、最后revision3/3，待独立代码/GPU见证，预计约2.4GPUh。权威reader_q35/{scored_r2,scored_r3}及README；目标active、development-selected、paper未改。
 
