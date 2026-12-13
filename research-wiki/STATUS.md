@@ -1,5 +1,7 @@
 # 当前研究状态
 
+- **Q35 R2 HMM完整，HCS2821同配置运行**。HMM90.415/71.612/74.703，相对R1 W-3.155、锁定Full W-2.194，统一删scope尚不能解决整体门。完整215输入核查通过且G逐值exact、7200局部query累计只减856800tokens，实际76.630min/peak18.906GiB；初次对比工具缺S省略字段解析失败已修并独立窄审，推断没改。权威scored_r2/HateMM/results及r2/HateMM；配对区间进行、继续完整HCS，development-selected、目标active、paper不改。
+
 - **Q35 R2去scope历史实际GPU见证2819 PASS，HateMM 2820 已启动**。35s/0:0，17V/9S/2G+28exact重复，真实28输入proof重建相符、两G及globalproof与R1精确一致；local只删119tokens的scopeQ/A，其余全保持。formal625图/80381tokens、repeat另等量、peak18.300GiB，全回传r2_smoke/HateMM和独立report。原门槛不变、无R2性能结论，完整HMM 2820运行中，之后同配置完整HCS，development-selected，目标active、paper不改。
 
 - **Q35 R1完整42行未过门，注册R2去硬scope历史（revision1/3）**。HMM90.679/72.499/77.858，HCS72.005/69.258/65.105；HCS W差-3.682[-6.928,-.920]，全部21配置无共同pass。Full-Key AP两语料+3.091[.806,5.257]/+2.074[.846,3.469]，融合局部项有证据但整体定位未解决。正式两语料2.470GPUh/输入完整回传，权威reader_q35/scored、paired与README。HCS新scopeNo混合视频W下降更大仅为关联；R2两语料统一去localhistory的自答scopeQ/A，其他输入/常数/对照全不变，先窄审和实际GPU检查。目标active、development-selected、paper不改。

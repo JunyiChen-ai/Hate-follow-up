@@ -99,3 +99,9 @@ R2 fullHateMM2820 submitted onsc448960 afterlatestmachines_before_R2_HateMM chec
 完整 R1/R2 输入干预核查使用 compare_history.py（old source、new source、独立输出 JSON），与 verify_full.py 联用：检查全局读数精确保持、窗口/缺失模式、调用与图像次数一致，以及逐视频累计 token 减少量等于119×局部调用数。逐 query 的输入证据来自实际 GPU witness，累计检查不替代它。诊断工具新增 --root，且拒绝覆盖既有 diagnosis.json。独立窄审 PASS：docs/reviews/20261213_reader_q35_r2_output_audit.md；这些工具不修改推断或读取标签拟合。
 
 R2 HateMM2820 完整215完成，Slurm1:16:46/0:0，自动回传DONE。verify_full通过；随后compare_history第一次因实际缺S字段省略而KeyError，已保留history_comparison_failure.txt。只将该报告工具的可选字段读取改为get，未改推断/score；独立窄确认另起新报告，不改已冻结审查。真实完整对比通过：215个G全exact、几何/缺失/调用/图像次数一致，7200局部query少856800tokens=119×7200，3768V及3432S均改变。来源r2/HateMM/{results/verification.json,history_comparison.json}。CPU21评分已启动scored_r2/HateMM/run.log，同配置HCS继续，无单语料设计选择。
+
+R2 HateMM 的21组canonical评分已完成。主fixedHMM/no_numeric_global为90.415107/71.612079/74.703358%，相对R1为-.263439/-.886867/-3.154848pp，相对锁定Full为+.188160/+.912782/-2.193882pp；不能凭单语料选择别的历史配置。R2 HCS同配置完整118已提交2821，输出r2/HateClipSeg/results。HMM配对W及Full-Key/Full-R1已启动paired_r2/HateMM，标签仅作事后诊断。
+R2 HMM实测G/V/S110.407050/2503.094821/1984.299328s，正式4597.801199s=76.630020min，7415calls、163017图像次数、27390267tokens；peak18.906083GiB，load3.454384/process4603.328716s。记录单次实测，不把与R1的时差当稳定加速证据。
+
+R2 HMM配对：相对R1 W-3.154848，84mixed重采样CI[-6.158,-.395]；215视频全指标重采样CI[-6.579421,-.240299]，ROC/AP差-.263439/-.886867的CI分别[-1.375254,.767492]/[-3.843835,2.118170]。Full-Key AP+3.456991[.854466,6.057957]，ROC+.557547[-.177414,1.404055]。W相对HSMM+.221[-1.069,1.592]、independent+5.040[.733,9.777]、moving+6.468[2.201,10.969]、Gaussian+4.598[.727,8.814]、median+6.118[1.587,10.698]；锁定Full-2.194[-5.649,1.292]。来源paired_r2/HateMM和span_audit/reader_q35_r2/HateMM。
+R2事后诊断读取scored/scored_r2的HMM diagnosis.json和R1源G，只比较已评分视频，不拟合任何常数。scored_r2/HateMM/history_effect_groups.json显示：原G为No的4个mixed平均R2−R1 W-5.480pp，Yes的80个-3.039pp；No组hate_video_279从.855翻为.145，hate_video_408仍.020。不能把所有负scope回答都归因为有害，也不能据此按标签选择history。HCS2821仍同配置运行。
