@@ -1,5 +1,7 @@
 # 当前研究状态
 
+- **原8B已知contrast平滑对照78行完成，无共同过门配置**。主noG HMM89.030/69.412/75.141，HCS75.407/71.462/69.587；固定HMM/signed六格逐位复现。contrast相对固定HMM W -1.941/+1.802pp，相对等平均强度 -0.553/+0.670pp，不能证明边界适配独立必要。配对区间正在核查；权威runs/20261213_contrast_chain/r1/<DS>/results/original。独立proposal因纯平滑STOP，仅保留已知强对照，独立代码PASS；不计第5方法候选、不晋级。Q35 R2 HCS2821继续，目标active、development-selected、paper不改。
+
 - **Q35 R2 HMM完整，HCS2821同配置运行**。HMM90.415/71.612/74.703，相对R1 W-3.155、锁定Full W-2.194，统一删scope尚不能解决整体门。完整215输入核查通过且G逐值exact、7200局部query累计只减856800tokens，实际76.630min/peak18.906GiB；初次对比工具缺S省略字段解析失败已修并独立窄审，推断没改。权威scored_r2/HateMM/results及r2/HateMM；配对区间进行、继续完整HCS，development-selected、目标active、paper不改。
 
 - **Q35 R2去scope历史实际GPU见证2819 PASS，HateMM 2820 已启动**。35s/0:0，17V/9S/2G+28exact重复，真实28输入proof重建相符、两G及globalproof与R1精确一致；local只删119tokens的scopeQ/A，其余全保持。formal625图/80381tokens、repeat另等量、peak18.300GiB，全回传r2_smoke/HateMM和独立report。原门槛不变、无R2性能结论，完整HMM 2820运行中，之后同配置完整HCS，development-selected，目标active、paper不改。
