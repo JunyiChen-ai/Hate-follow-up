@@ -7,8 +7,8 @@ from src.eval.evaluate import within_video_macro
 KEY='within_video_macro_ROC_AUC'
 
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('dataset');args=ap.parse_args();ds=args.dataset
- source=ROOT/'runs/20261213_reader_q35/scored'/ds/'results/q35';old=ROOT/'runs/20261213_concerns/final'/ds/'results/full';out=ROOT/'runs/20261213_reader_q35/scored'/ds/'diagnosis.json'
+ ap=argparse.ArgumentParser();ap.add_argument('dataset');ap.add_argument('--root',type=Path,default=ROOT/'runs/20261213_reader_q35/scored');args=ap.parse_args();ds=args.dataset
+ source=args.root/ds/'results/q35';old=ROOT/'runs/20261213_concerns/final'/ds/'results/full';out=args.root/ds/'diagnosis.json';assert not out.exists(),out
  paths={'main':source/'hmm_fixed/no_global','signed':source/'hmm_fixed/signed_global','raw':source/'hmm_fixed/raw_posterior','key':source/'key_only/no_global','locked':old}
  scores={name:{r['video_id']:np.asarray(r['score_curve']) for r in map(json.loads,(p/'predictions.jsonl').open()) if r['dataset']==ds and not r.get('error')} for name,p in paths.items()}
  assert all(x.keys()==scores['main'].keys() for x in scores.values())
