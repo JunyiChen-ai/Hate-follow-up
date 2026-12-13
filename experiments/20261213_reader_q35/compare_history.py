@@ -12,8 +12,8 @@ def main():
   for x,y in zip(e['windows'],o['windows'],strict=True):
    assert (x['start'],x['end'])==(y['start'],y['end'])
    for k in changes:
-    assert (x[k] is None)==(y[k] is None)
-    if x[k] is not None:assert math.isfinite(x[k]) and math.isfinite(y[k]);n+=1;changes[k]+=int(x[k]!=y[k])
+    assert (x.get(k) is None)==(y.get(k) is None)
+    if x.get(k) is not None:assert math.isfinite(x.get(k)) and math.isfinite(y.get(k));n+=1;changes[k]+=int(x.get(k)!=y.get(k))
   c=e['cost'];d=o['cost'];assert c['model_calls']==d['model_calls']==n+1 and c['image_occurrences']==d['image_occurrences'];assert d['input_tokens']-c['input_tokens']==119*n;tokens+=d['input_tokens']-c['input_tokens'];local+=n
  result=dict(code='experiments/20261213_reader_q35/compare_history.py 2026-12-13',old=str(a.old),new=str(a.new),videos=len(new),global_exact=True,geometry_missingness_exact=True,image_occurrences_calls_exact=True,local_queries=local,tokens_removed=tokens,tokens_per_local_query=119,changed_local_readings=changes,GT_read=False)
  a.out.write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2));print('DONE')

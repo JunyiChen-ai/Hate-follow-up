@@ -97,3 +97,5 @@ R2 independentcode/actualCPUinput PASS docs/reviews/20261213_reader_q35_r2_no_sc
 R2 fullHateMM2820 submitted onsc448960 afterlatestmachines_before_R2_HateMM checks; outputr2/HateMM/results, historynone, all215. Standard detacheduntil-loop withssh-n and bothfailure/successchecks writesr2/HateMM/wait.log andwait.pid, no chainedGPUjob; nextHCS separatelysubmittedafterexit.
 
 完整 R1/R2 输入干预核查使用 compare_history.py（old source、new source、独立输出 JSON），与 verify_full.py 联用：检查全局读数精确保持、窗口/缺失模式、调用与图像次数一致，以及逐视频累计 token 减少量等于119×局部调用数。逐 query 的输入证据来自实际 GPU witness，累计检查不替代它。诊断工具新增 --root，且拒绝覆盖既有 diagnosis.json。独立窄审 PASS：docs/reviews/20261213_reader_q35_r2_output_audit.md；这些工具不修改推断或读取标签拟合。
+
+R2 HateMM2820 完整215完成，Slurm1:16:46/0:0，自动回传DONE。verify_full通过；随后compare_history第一次因实际缺S字段省略而KeyError，已保留history_comparison_failure.txt。只将该报告工具的可选字段读取改为get，未改推断/score；独立窄确认另起新报告，不改已冻结审查。真实完整对比通过：215个G全exact、几何/缺失/调用/图像次数一致，7200局部query少856800tokens=119×7200，3768V及3432S均改变。来源r2/HateMM/{results/verification.json,history_comparison.json}。CPU21评分已启动scored_r2/HateMM/run.log，同配置HCS继续，无单语料设计选择。
