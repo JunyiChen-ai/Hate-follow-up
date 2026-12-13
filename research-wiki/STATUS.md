@@ -1,5 +1,7 @@
 # 当前研究状态
 
+- **shared_states K40解除容量限制，采样仍不稳定，继续数值修复**。HMM占用22–25/HCS25–29；半链mean差.01163/.03318、p90 .03144/.10858，未调用评测器/未读GT。准备同K40/先验/seed延长15000sweeps、burn5000、thin5，独立窄参数核查中，不作科学修订或负结果。HMM原Python完整输出后因作者编辑活动launcher导致Bash尾部unbound变量；已如实记wrapper失败、无第二fit，之后不改活动launcher。所有原输出保留，目标active/无新GPU/paper未改。
+
 - **shared_states 首轮触发数值容量门，未评测**。两语料1500sweeps/200draws全部占满K20，按注册门拒绝输出；HCS两半事件概率mean差.02892、p90 .09664，也尚不稳定。保留r1完整fit/draws/log/源码，未读GT/未产metrics，不能评价idea。准备同模型K40弱极限容量重试（非科学修订、非选test最优），全部refit传入同容量，独立窄delta核查中；常数trace的ESS改null。目标active、冻结原8B输入、GPU0、paper未改。
 
 - **shared_states 完整两主语料 CPU 拟合已启动**。独立 Rule4/Rule6 PASS；joint regime 与 successor 全模型实现，枚举最大3.33e-16，no_sharing漏容量门已修复并独立拒绝路径核验。runs/20261213_shared_states/r1/<DS>/full/ 保存日志/PID/源码快照；先检查1500-sweep链、200draws、容量和有限性再调用canonical evaluator，当前尚无性能。原8B输入冻结、无新GPU、原全部门不变，development-selected、目标active。
