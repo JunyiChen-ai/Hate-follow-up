@@ -1,5 +1,9 @@
 # 当前研究状态
 
+- **Q35 HateMM 完整21评分及配对区间完成，HCS 2818 进行**。主fixedHMM/noG ROC/AP/W90.679/72.499/77.858，锁定Full差+.452/+1.800/+.961pp，三项比较CI均跨0；Full-Key AP+3.091[.806,5.257]。W相对Gaussian+4.355[.610,8.129]、相对HSMM-.100且CI跨0，支持简单耦合而非更复杂duration必要性。权威scored/HateMM/results及paired/HateMM、span_audit/reader_q35_r1；短尾反例408/短视频347已记录README。HCS完整同配置未完，不能整体过门，development-selected、目标active、paper不改。
+
+- **Q35 HateMM 2817 完整完成，HCS 2818 同配置启动**。HMM 215/3768V/3432S，输入集合/边界/缺失模式核验PASS；7415前向、163017图像输入次数、28247067tokens，正式78.711min、peak18.932GiB，Slurm1:18:52/0:0且全部回传。权威runs/20261213_reader_q35/HateMM/results/{verification,completion}.json。HMM21canonical评分进行；HCS全118未据单语料改配置。等待脚本SSH标准输入问题已修监控，GPU无失败。未有新性能结论、development-selected，目标active、paper不改。
+
 - **Qwen3.5完整前向实际GPU见证2816 PASS，HateMM 2817 正在运行**。17V/9S/2G+28精确重放、28真实输入proof独立重建一致，strictloading无缺失/错误，36s/0:0/完整回传；peak18.326GiB。正式GVS14.910s、重复验证另14.533s；按实际7415/6847调用估计约65.8/60.8min，非实测保证且显著高于旧cached8B。权威full_forward_smoke/HateMM与独立report，当前仅full_read.py，无cache优化。HateMM 2817 已在同server完整运行，随后原配置完整跑HCS118、不据单语料改配置；无新模型性能结论，原目标active、paper不改。
 
 - **Qwen3.5缓存实际等价门失败，改为完整前向并审查**。序列化修复独立PASS后2815 strictloading四字段均空，但HMM首视频第二V窗cached/full差.137575>.1，未放宽阈值/未产性能。新full_read.py彻底禁用cache且global也fullforward，每query重置rope/use_cache=False，保留同语义输入；完整重复读数/实际token与图像proof/calls全记。小随机actualclass CPU真实输入跨query重放PASS，独立delta进行；下一freshGPU测完整前向正确性及更高代价再full。原失败报告/费用保留、原goal与paper不变。
