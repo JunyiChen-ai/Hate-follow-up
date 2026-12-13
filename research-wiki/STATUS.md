@@ -1,5 +1,7 @@
 # 当前研究状态
 
+- **Q35 R4完整失败，80秒敏感性和无秒数对照全部完成**。主HMM90.078/71.882/76.902、HCS74.112/70.241/66.519%，HCS W较Full−2.268pp；21共同配置无过门。Full−Key AP区间两语料均正，但整体定位门未满足。BMA相对固定HMM W仅+.270/+.592且CI跨0，复杂机制必要性未成立。16–160秒八值均无jointpass，HCS W最高67.061；video_length/sharedq W65.673/64.839也失败，不能靠换80值结案。HCS2824完整回传/67.859GPUmin/输入核验PASS；权威reader_q35/{scored_r4,matched_duration_r4,duration_sensitivity_r4,duration_estimated_r4}，完整区间/成本/反例在README，独立完整审查PASS（valid negative）。源家族revision3/3关闭，无第五prompt；Q35baseline GPU不启动。下一普通ASR onebest实际smoke2825因缺native config在模型加载前失败，依赖已补且333/35553实际图像解析通过，fresh retry独立重验授权；目标active、development-selected、paper未改。
+
 - **80秒问题追加无标签共享q对照首批完成**。固定emission/initial，仅从无标签读数拟合一个对称转移概率，独立审查PASS，非新novelty。native均值942.5/459.0秒，noG W76.837/64.300，HCS较80秒更差；R4HMM均值1441.1秒、90.052/71.648/76.974%，AP较Full+.949pp未达1点。三初始化均收敛，原81对照文件exact，拟合CPU<.3s/语料/零新增GPU。权威reader_q35/duration_estimated_{native,r4}；HCS继续原配置，不据GT改估计规则、不替换80主、development-selected、目标active。
 
 - **用户80秒concern：历史确为development-selected，敏感性首批完成**。til09-22选择stay.9/8s，twolevel§16.1承认对test选择，不是理论常数。预注册16/32/40/64/80/96/128/160秒和video_length，独立代码PASS；native两语料各27/R4HMM27完成，80端点全exact。native noG W范围69.613–77.573/66.099–69.353%，偏好时长方向不同、全部统一配置无共同门；video_length W78.064/65.343，HCS失败。R4HMM40–160秒多项单边可行，不是仅80，但HCS待完整结果。权威reader_q35/duration_sensitivity_{native,r4}，完整三指标/成本/历史路径见README；不挑test最优、原主80未改、目标active、paper未改。
