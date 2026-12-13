@@ -1,5 +1,7 @@
 # 当前研究状态
 
+- **原8B broad-history 同配置42对照完成，无共同过门**。主fixed80HMM/noG HMM88.954/68.778/77.594、HCS75.327/71.764/68.136；较锁定Full HMM AP−1.921pp，HCS AP+3.167pp，换回广义历史不能同时解决融合。独立333来源审查PASS，历史同8B V/S/G逐值绑定，缓存非fresh完整流水线；10组三指标配对与W-only完成，Full−Key AP两语料CI均跨0，不支持局部AP稳定增益。权威reader_q35/scored_broad8b/<DS>/results/reader，零新增GPU但部署Reader成本保留。Q35 R4完整HMM2823继续，目标active、development-selected、paper未改。
+
 - **Q35 R4广义审核历史实际GPU见证2822 PASS，HateMM2823完整运行**。34s/0:0，全回传；28实际输入proof和28exact重复、strictloading/cacheNone通过，唯一问题改动已独立核验，正式625图/81067tokens、重复另等量、峰18.302GiB。先完整HMM再同配置HCS，主fixedHMM/noG、全部21控制；R4为最后revision3/3，未有性能结论。权威r4_smoke/HateMM与独立报告；R2/R3结果审计PASS但共同whole均0。目标active、development-selected、paper未改。
 
 - **后备普通local-ASR onebest控制已准备，未新GPU/未新ASR指标**。历史Lattice O5缺少该简单对照；旧333records可恢复6580个available文本，投影与Reader/scorer三项独立审查PASS；native42行仅作软件核验，固定6格exact复现。保留原8B V/G及unavailable时nativeS，只普通读取最佳单beam文本，不恢复lattice结构、不新novelty/预算重置；541个原aligned空窗可获得新文本，正确性未证明。源ASR59.95GPUmin仍计部署成本。Q35 R4完整流程优先；权威准备runs/20261213_local_asr_onebest/preflight，README含成本/验收，无论文修改。
