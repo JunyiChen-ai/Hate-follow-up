@@ -324,14 +324,8 @@ def start_run_log(out_dir, argv=None):
 
 
 def git_version():
-    try:
-        out = subprocess.run(["git", "log", "-1", "--format=%h %cd", "--date=short"], cwd=REPO,
-                             capture_output=True, text=True).stdout.strip()
-        dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=REPO,
-                               capture_output=True, text=True).stdout.strip()
-        return out + (" (dirty)" if dirty else "")
-    except Exception:  # noqa: BLE001
-        return "unknown"
+    """Legacy API name; run provenance uses readable code paths, never Git identifiers."""
+    return "src/lf_baselines.py and experiment entrypoint; see recorded source paths/config/date"
 
 
 if __name__ == "__main__":

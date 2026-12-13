@@ -726,3 +726,7 @@ Written rows (evaluator `metrics.json` under `runs/20261113_lf_baselines/smooth/
   pooled PR and DeHate pooled ROC and PR. CoReVAD and Cog-VADU change pooled cells by at most 0.4 points; within
   moves by −1.8 to +1.4 (CoReVAD DeHate −1.8; Cog-VADU HateMM +1.2, DeHate +1.4). Their scores are already smooth
   over time (CoReVAD's own temporal step; Cog-VADU's chain smoothing and re-ranking).
+
+## Conditional Q35 matched runtime preparation (2026-12-13)
+
+See `Q35_ADAPTATION.md`. New explicit `run_q35.py` / `q35_runtime.py` keep these same-directory baseline modules' algorithms/prompts and CPU raster unchanged, replacing only their runtime with strict nonthinkingQwen3.5-9B. Normal unwrapped commands remain unchanged. The override uses separate required `LF_RUN_ROOT=runs/20261213_q35_baselines/...`, retains documented legacy method aliases but records actualQ35 model/runtime at `<root>/runtime/*.json`. No baseline GPU launched; conditional on completed mainR4 joint viability, independent code/GPU witness and cost feasibility. Actualprocessor plus mockedtwo-request CPU checks pass at `runs/20261213_q35_baselines/cpu_check/summary.json`; this is not a real-model performance or GPU validation. Original published protocols and previously excluded methods are not changed.

@@ -1,5 +1,9 @@
 # 当前研究状态
 
+- **最新同模型对照门审计与Q35兼容层CPU审查完成**。旧T3AL门不是最新唯一对照；56个现有baseline源固定215/118，区分统一selected与按语料testgrid，Probe-VAD保持用户排除。若R4共同过门，仍须Q35完整CoReVAD/AnyAnomaly/MARS及朴素窗口/text参考；global-only不能替代。显式可选runtime保留原算法/提示/评测，独立实际小型Q35 CPU生成重放/FP32读出/五路径PASS；无pretrainedGPU见证、无正式Q35baseline。权威docs/reviews/20261213_{latest_baseline_gate,q35_baseline_runtime_code}.md；GPU仅在主结果值得推进后，目标active、paper未改。
+
+- **Q35 R4 HateMM完整完成，HCS2824同配置运行**。HMM主90.078/71.882/76.902%，较锁定Full−.149/+1.182/+.005pp，单语料数值条件满足但尚无joint结论。完整215来源核验PASS，G/V/S全部改变、23硬答案翻转，media/calls保持exact；76.841GPUmin/7415调用/peak18.909GiB。HMM21canonical及7组三指标配对/W-only完成，Full−Key AP+3.416[.493,6.484]pp，固定HMM−HSMM W区间跨0。HCS在查看HMM指标前按同配置提交，标准独立等待/回传。权威reader_q35/{r4,scored_r4}/HateMM，目标active、development-selected、paper未改。
+
 - **原8B broad-history 同配置42对照完成，无共同过门**。主fixed80HMM/noG HMM88.954/68.778/77.594、HCS75.327/71.764/68.136；较锁定Full HMM AP−1.921pp，HCS AP+3.167pp，换回广义历史不能同时解决融合。独立333来源审查PASS，历史同8B V/S/G逐值绑定，缓存非fresh完整流水线；10组三指标配对与W-only完成，Full−Key AP两语料CI均跨0，不支持局部AP稳定增益。权威reader_q35/scored_broad8b/<DS>/results/reader，零新增GPU但部署Reader成本保留。Q35 R4完整HMM2823继续，目标active、development-selected、paper未改。
 
 - **Q35 R4广义审核历史实际GPU见证2822 PASS，HateMM2823完整运行**。34s/0:0，全回传；28实际输入proof和28exact重复、strictloading/cacheNone通过，唯一问题改动已独立核验，正式625图/81067tokens、重复另等量、峰18.302GiB。先完整HMM再同配置HCS，主fixedHMM/noG、全部21控制；R4为最后revision3/3，未有性能结论。权威r4_smoke/HateMM与独立报告；R2/R3结果审计PASS但共同whole均0。目标active、development-selected、paper未改。
