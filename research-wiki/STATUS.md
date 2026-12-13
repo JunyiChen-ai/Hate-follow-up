@@ -1,5 +1,7 @@
 # 当前研究状态
 
+- **Q35 R2去scope历史实际GPU见证2819 PASS，准备完整两主语料**。35s/0:0，17V/9S/2G+28exact重复，真实28输入proof重建相符、两G及globalproof与R1精确一致；local只删119tokens的scopeQ/A，其余全保持。formal625图/80381tokens、repeat另等量、peak18.300GiB，全回传r2_smoke/HateMM和独立report。原门槛不变、无R2性能结论，下一完整HMM/HCS，development-selected，目标active、paper不改。
+
 - **Q35 R1完整42行未过门，注册R2去硬scope历史（revision1/3）**。HMM90.679/72.499/77.858，HCS72.005/69.258/65.105；HCS W差-3.682[-6.928,-.920]，全部21配置无共同pass。Full-Key AP两语料+3.091[.806,5.257]/+2.074[.846,3.469]，融合局部项有证据但整体定位未解决。正式两语料2.470GPUh/输入完整回传，权威reader_q35/scored、paired与README。HCS新scopeNo混合视频W下降更大仅为关联；R2两语料统一去localhistory的自答scopeQ/A，其他输入/常数/对照全不变，先窄审和实际GPU检查。目标active、development-selected、paper不改。
 
 - **Q35 HateMM 完整21评分及配对区间完成，HCS 2818 进行**。主fixedHMM/noG ROC/AP/W90.679/72.499/77.858，锁定Full差+.452/+1.800/+.961pp，三项比较CI均跨0；Full-Key AP+3.091[.806,5.257]。W相对Gaussian+4.355[.610,8.129]、相对HSMM-.100且CI跨0，支持简单耦合而非更复杂duration必要性。权威scored/HateMM/results及paired/HateMM、span_audit/reader_q35_r1；短尾反例408/短视频347已记录README。HCS完整同配置未完，不能整体过门，development-selected、目标active、paper不改。
