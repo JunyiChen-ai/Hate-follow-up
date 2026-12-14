@@ -97,6 +97,7 @@ def run():
             assert len(rows) == 12 and {r["video_id"] for r in rows} == records.keys()
             assert all(
                 not r["error"]
+                and (r.get("extra") or {}).get("fallback") != "F2"
                 and r["score_curve"]
                 and np.isfinite(r["score_curve"]).all()
                 for r in rows
