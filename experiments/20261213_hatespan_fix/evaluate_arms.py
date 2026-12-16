@@ -16,7 +16,7 @@ for arm in sorted((d / "results").iterdir()):
         == {
             "HateMM": 215,
             "HateClipSeg": 118,
-            "DeHate": 1151 if d.parent.name in ("weak", "direct") else 1341,
+            "DeHate": 1151 if d.parent.name in ("weak", "direct", "clara", "sage", "multihateloc") else 1341,
         }[ds]
     )
     dest = arm / "metrics.json"
