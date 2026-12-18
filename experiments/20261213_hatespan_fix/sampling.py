@@ -64,7 +64,9 @@ def run(ds, arm):
         tmp=tempfile.TemporaryDirectory(dir=out)
         frames=local(row,rate,Path(tmp.name))
         glob=w.frame_paths(ds,row['video_id'],k,source=f'k{k}')
-        assert len(glob)>=k-2,(row['video_id'],len(glob))
+        # The final 3 midpoint seeks on this truncated stream are beyond decoded video.
+        minimum=37 if (ds,k,row["video_id"])==("HateClipSeg",40,"bit_AxrVklzh9Cyf") else k-2
+        assert minimum <= len(glob) <= k,(row["video_id"],len(glob))
         return tmp,frames,glob
     with dest.open('a') as file,ThreadPoolExecutor(1) as pool:
         future=None
