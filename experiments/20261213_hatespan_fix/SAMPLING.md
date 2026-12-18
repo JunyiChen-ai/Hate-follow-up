@@ -1,0 +1,3 @@
+# Reader sampling sensitivity, 2026-12-19
+Development-selected evidence. All 215/118/1341 videos, original 8 s windows and frozen prompt. Vary global frame count (10/20/40 at 0.5 fps) or local rate (0.25/0.5/1 fps at 20). Update the physical budgets with each arm. Reuse native and dense readings where available. No tuning. Collect ROC, AP and W-AUC on the common 4 fps grid. Host per run recorded in config and log.
+Use launch/sampling.sbatch DATASET g10|g40|l025|l1 with the target machine partition, after global extraction by experiments/20260910_spvl/prep_frames.py --frames K. Local images use the first decoded frame at or after each target from the cached PTS, retaining unique indices. New dense DeHate images are temporary.

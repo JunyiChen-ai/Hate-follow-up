@@ -78,13 +78,13 @@ def tick():
 
 
 @torch.inference_mode()
-def read(j, row, segments, rec, widths):
+def read(j, row, segments, rec, widths, inputs=None):
     start = tick()
     torch.cuda.reset_peak_memory_stats()
-    frames = local_frames(row)
-    cache, ctx = build_unified_cache(
-        j, frame_paths(row["dataset"], row["video_id"], 20), segments, SCOPE_QUESTION
+    frames, global_frames = inputs if inputs is not None else (
+        local_frames(row), frame_paths(row["dataset"], row["video_id"], 20)
     )
+    cache, ctx = build_unified_cache(j, global_frames, segments, SCOPE_QUESTION)
     prefix = tick() - start
     for width in widths:
         wins = fixed_windows(row["duration"], width)
