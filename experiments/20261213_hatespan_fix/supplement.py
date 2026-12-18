@@ -64,7 +64,7 @@ def decode(x, lam, mu):
     )
 
 
-def score(rows, mu=1.0, joint=False, controls=False, keep_speech=None):
+def score(rows, mu=1.0, joint=False, controls=False, keep_speech=None, *, global_frames=20, local_fps=0.5):
     wins = [r["extra"]["windows"] for r in rows]
     gs = zscore([r["extra"]["z_video"] for r in rows])
     vs = [
@@ -88,8 +88,8 @@ def score(rows, mu=1.0, joint=False, controls=False, keep_speech=None):
             for v, s in zip(vs, ss, strict=True)
         ]
     )
-    budget = np.array([0.5 * r["duration"] for r in rows])
-    keys = (budget * m + 20 * gs) / (budget + 20)
+    budget = np.array([local_fps * r["duration"] for r in rows])
+    keys = (budget * m + global_frames * gs) / (budget + global_frames)
     vals = {}
     for i, (r, v, s) in enumerate(zip(rows, vs, ss, strict=True)):
         fw = window_frame_weights(r)
